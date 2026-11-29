@@ -1,7 +1,7 @@
         .text
 
 main:
-        lui $a0, 0x1001 
+        lui $a0, 0x0100 
 
         addi $t0, $zero, 5
         sw $t0, 0($a0)
@@ -27,6 +27,7 @@ main:
         addi $a1, $zero, 0
         addi $a2, $zero, 9
         jal mergeSort
+        add  $at, $zero, $zero
 
         addi $v0, $zero, 10
         syscall
@@ -44,23 +45,27 @@ mergeSort:
 
         slt $t0, $a1, $a2
         beq $t0, $zero, fim
+        add  $at, $zero, $zero
 
         add $t0, $a1, $a2
         srl $s0, $t0, 1
 
         move $a2, $s0
         jal mergeSort
+        add  $at, $zero, $zero
 
         lw $a0, -8($fp)
         lw $a2, -16($fp)
         addi $a1, $s0, 1        
         jal mergeSort
+        add  $at, $zero, $zero
 
         lw $a0, -8($fp)
         lw $a1, -12($fp)
         move $a2, $s0
         lw $a3, -16($fp)
         jal merge
+        add  $at, $zero, $zero
 
 fim:
         lw $ra, -4($fp)
@@ -71,6 +76,7 @@ fim:
         lw $fp, 0($fp)
         addi $sp, $sp, 24
         jr $ra
+        add  $at, $zero, $zero
 
 merge:
         addi $t0, $a2, 1
@@ -78,11 +84,13 @@ merge:
 for_j:
         slt $t1, $a3, $t0
         bne $t1, $zero, mFim
+        add  $at, $zero, $zero
         move $t1, $t0
 
 while:
         slt $t2, $a1, $t1
         beq $t2, $zero, next
+        add  $at, $zero, $zero
 
         sll $t3, $t1, 2
         move $t3, $a0
@@ -91,15 +99,18 @@ while:
 
         slt $t6, $t4, $t5
         beq $t6, $zero, next
+        add  $at, $zero, $zero
         sw $t5, 0($t3)
         sw $t4, -4($t3)
         
         addi $t1, $t1, -1
         j while
-
+        add  $at, $zero, $zero
 next:
         addi $t0, $t0, 1
         j for_j
+        add  $at, $zero, $zero
 
 mFim:
-    jr $ra
+        jr $ra
+        add  $at, $zero, $zero
