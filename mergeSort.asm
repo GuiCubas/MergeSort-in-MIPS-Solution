@@ -93,7 +93,7 @@ while:
         add  $at, $zero, $zero
 
         sll $t3, $t1, 2
-        move $t3, $a0
+        add $t3, $a0, $t3
         lw $t4, 0($t3)
         lw $t5, -4($t3)
 
