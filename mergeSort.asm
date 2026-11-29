@@ -1,8 +1,18 @@
         .text
 
 main:
-        lui $a0, 0x0100 
+        lui $a0, 0x0100
 
+        jal preenche_vetor
+
+        addi $a1, $zero, 0
+        addi $a2, $zero, 9
+        jal mergeSort
+
+        addi $v0, $zero, 10
+        syscall
+
+preenche_vetor:
         addi $t0, $zero, 5
         sw $t0, 0($a0)
         addi $t0, $zero, 3
@@ -23,13 +33,7 @@ main:
         sw $t0, 32($a0)
         addi $t0, $zero, 0
         sw $t0, 36($a0)
-
-        addi $a1, $zero, 0
-        addi $a2, $zero, 9
-        jal mergeSort
-
-        addi $v0, $zero, 10
-        syscall
+        jr $ra
 
 mergeSort:
         addi $sp, $sp, -24
